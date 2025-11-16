@@ -2,20 +2,32 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>Redefining Soft Glam | Amira Glam Studio</title>
+  <title>Amira Glam Studio</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Google Fonts: luxury serif + clean sans -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 
   <style>
     :root {
-      --bg-cream: #f8ede5;
-      --bg-cream-light: #fdf7f1;
-      --accent-peach: #e4a980;
-      --accent-peach-soft: #f0c1a0;
-      --text-dark: #3b2b23;
-      --text-muted: #7c6354;
-      --white: #ffffff;
+      /* Soft glam palette */
+      --bg-main: #fbf2e8;
+      --bg-section: #f7e4d5;
+      --bg-section-light: #fcefe4;
+      --text-main: #3a271b;
+      --text-muted: #7d6353;
+      --accent: #c26d4f;         /* warm rose */
+      --accent-soft: #f0b8a4;
+      --button-bg: #c58a6a;
+      --button-bg-hover: #b06f4d;
+      --button-text: #fff;
+      --gold: #9e7b3a;
+      --card-bg: #fff9f4;
+      --shadow-soft: 0 18px 45px rgba(0,0,0,0.08);
+      --radius-lg: 32px;
+      --radius-md: 18px;
+      --radius-sm: 12px;
+      --max-width: 1120px;
     }
 
     * {
@@ -25,15 +37,16 @@
     }
 
     body {
-      font-family: 'Nunito', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-      color: var(--text-dark);
-      background-color: var(--bg-cream-light);
+      font-family: "DM Sans", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-main);
+      color: var(--text-main);
       line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
     }
 
     img {
-      display: block;
       max-width: 100%;
+      display: block;
     }
 
     a {
@@ -41,554 +54,637 @@
       color: inherit;
     }
 
-    .container {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 0 1.5rem;
+    .page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
     }
 
-    /* HERO */
+    .section {
+      width: 100%;
+      padding: 72px 20px;
+    }
+
+    .container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+    }
+
+    /* Hero */
+
     .hero {
-      min-height: 90vh;
       position: relative;
-      color: var(--white);
-      display: flex;
+      padding: 0;
+      background: radial-gradient(circle at 10% 0%, #fce3db 0, #f6d1c0 35%, #f0c1ac 70%, #e7ac9c 100%);
+      overflow: hidden;
+    }
+
+    .hero-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      min-height: 520px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
       align-items: center;
-      justify-content: center;
-      text-align: center;
-      background-image:
-        linear-gradient(to bottom, rgba(0,0,0,0.15), rgba(0,0,0,0.35)),
-        url("images/hero-soft-glam.jpg"); /* Replace with your hero image */
-      background-size: cover;
-      background-position: center;
+      gap: 40px;
+      padding: 72px 20px 72px;
+      position: relative;
+    }
+
+    .hero::before {
+      /* soft “brush stroke” accent */
+      content: "";
+      position: absolute;
+      inset: -120px;
+      background:
+        radial-gradient(ellipse at 10% 20%, rgba(255,255,255,0.5) 0, transparent 55%),
+        radial-gradient(ellipse at 90% 60%, rgba(255,192,203,0.55) 0, transparent 60%),
+        radial-gradient(ellipse at 40% 110%, rgba(255,255,255,0.5) 0, transparent 60%);
+      mix-blend-mode: screen;
+      opacity: 0.8;
+      pointer-events: none;
     }
 
     .hero-content {
-      max-width: 700px;
-      padding: 5rem 1.5rem 4rem;
+      position: relative;
+      z-index: 1;
+      color: #fff;
+    }
+
+    .hero-kicker {
+      font-size: 0.9rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      color: rgba(255,255,255,0.85);
     }
 
     .hero-title {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(2.7rem, 4vw, 3.8rem);
-      letter-spacing: 0.04em;
-      margin-bottom: 0.75rem;
+      font-family: "Playfair Display", "Times New Roman", serif;
+      font-size: clamp(2.4rem, 4vw, 3.3rem);
+      line-height: 1.15;
+      margin-bottom: 12px;
+      text-shadow: 0 10px 25px rgba(0,0,0,0.28);
     }
 
     .hero-subtitle {
-      font-size: 1.1rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      margin-bottom: 2rem;
+      font-size: 1.05rem;
+      margin-bottom: 28px;
+      color: rgba(255,255,255,0.92);
     }
 
-    .btn-primary {
+    .hero-button {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 0.9rem 2.6rem;
+      padding: 14px 30px;
       border-radius: 999px;
       border: none;
-      cursor: pointer;
-      background: var(--accent-peach);
-      color: var(--white);
+      background: linear-gradient(135deg, var(--button-bg), var(--accent));
+      color: var(--button-text);
       font-weight: 600;
       font-size: 0.95rem;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      box-shadow: 0 14px 30px rgba(0,0,0,0.16);
-      transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
+      box-shadow: 0 14px 35px rgba(0,0,0,0.35);
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
     }
 
-    .btn-primary:hover {
-      background: var(--accent-peach-soft);
+    .hero-button:hover {
       transform: translateY(-1px);
-      box-shadow: 0 18px 35px rgba(0,0,0,0.2);
+      background: linear-gradient(135deg, var(--button-bg-hover), var(--accent));
+      box-shadow: 0 20px 40px rgba(0,0,0,0.4);
     }
 
-    /* MAIN SECTIONS */
-    main {
-      background-color: var(--bg-cream-light);
+    .hero-media {
+      position: relative;
+      z-index: 1;
+      justify-self: center;
     }
 
-    section {
-      padding: 4.5rem 0;
+    .hero-portrait {
+      width: 320px;
+      height: 420px;
+      border-radius: calc(var(--radius-lg) * 1.2);
+      overflow: hidden;
+      box-shadow: var(--shadow-soft);
+      background: #d9b09b;
+      position: relative;
     }
 
-    .section-heading {
-      font-family: 'Playfair Display', serif;
-      font-size: 2.1rem;
-      margin-bottom: 1rem;
-      text-align: center;
+    .hero-portrait img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
     }
 
-    .section-subtitle {
-      text-align: center;
-      max-width: 520px;
-      margin: 0 auto 2.5rem;
+    .hero-media::before {
+      /* gold “brows” inspired stroke behind portrait */
+      content: "";
+      position: absolute;
+      inset: -18px -28px auto auto;
+      height: 65%;
+      background:
+        radial-gradient(circle at 0 0, rgba(255,255,255,0.56) 0, transparent 55%),
+        linear-gradient(120deg, rgba(158,123,58,0.7), rgba(194,109,79,0.1));
+      border-radius: 80% 30% 80% 20%;
+      mix-blend-mode: screen;
+      opacity: 0.85;
+      z-index: -1;
+    }
+
+    .hero-tag {
+      position: absolute;
+      bottom: 18px;
+      left: 22px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.9);
+      font-size: 0.8rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-main);
+    }
+
+    .hero-tag span:first-child {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      font-size: 0.8rem;
+    }
+
+    /* Typography utilities */
+
+    h2.section-title {
+      font-family: "Playfair Display", "Times New Roman", serif;
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+
+    .section-kicker {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
       color: var(--text-muted);
-      font-size: 0.98rem;
+      margin-bottom: 10px;
     }
 
-    /* MEET AMIRA */
-    .meet-section {
-      background-color: #f9f1e9;
+    .accent-word {
+      color: var(--accent);
     }
 
-    .meet-grid {
+    /* Meet Amira + Signature Looks */
+
+    .section-about {
+      background: var(--bg-main);
+    }
+
+    .about-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.3fr);
-      gap: 3.5rem;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.1fr);
+      gap: 56px;
+      align-items: start;
+    }
+
+    .about-profile {
+      display: flex;
+      gap: 24px;
       align-items: center;
     }
 
-    .meet-photo-wrap {
-      max-width: 320px;
-      margin: 0 auto;
-      text-align: center;
+    .about-avatar {
+      flex-shrink: 0;
+      width: 150px;
+      height: 180px;
+      border-radius: 32px;
+      overflow: hidden;
+      background: #d7b7a0;
+      box-shadow: var(--shadow-soft);
     }
 
-    .meet-photo {
+    .about-avatar img {
       width: 100%;
-      aspect-ratio: 1 / 1;
-      border-radius: 50%;
+      height: 100%;
       object-fit: cover;
-      border: 10px solid #f2dfcf;
-      box-shadow: 0 18px 40px rgba(0,0,0,0.12);
     }
 
-    .meet-name {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.7rem;
-      margin-top: 1.5rem;
-      margin-bottom: 0.2rem;
+    .about-text h3 {
+      font-family: "Playfair Display", "Times New Roman", serif;
+      font-size: 1.5rem;
+      margin-bottom: 6px;
     }
 
-    .meet-caption {
+    .about-text p {
       font-size: 0.95rem;
       color: var(--text-muted);
     }
 
-    .meet-body {
-      font-size: 0.96rem;
-      color: var(--text-muted);
-      margin-top: 0.9rem;
+    .script-heading {
+      font-family: "Playfair Display", "Times New Roman", serif;
+      font-size: 1.35rem;
+      font-style: italic;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+      color: var(--gold);
     }
 
-    .meet-right-heading {
-      font-family: 'Playfair Display', serif;
-      font-size: 2rem;
-      margin-bottom: 1rem;
+    .signature-looks {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
     }
 
-    .highlight-name {
-      color: var(--accent-peach);
-    }
-
-    .meet-description {
-      color: var(--text-muted);
-      margin-bottom: 2rem;
-      font-size: 0.98rem;
-      max-width: 500px;
-    }
-
-    .signature-title {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.3rem;
-      margin-bottom: 1rem;
-    }
-
-    .signature-grid {
+    .look-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 1.5rem;
-      max-width: 540px;
+      gap: 16px;
     }
 
-    .signature-card {
-      background-color: var(--bg-cream);
-      border-radius: 12px;
+    .look-card {
+      background: var(--card-bg);
+      border-radius: var(--radius-md);
       overflow: hidden;
-      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+      box-shadow: 0 12px 28px rgba(0,0,0,0.04);
     }
 
-    .signature-card img {
+    .look-card img {
       width: 100%;
       height: 150px;
       object-fit: cover;
     }
 
-    .signature-card p {
+    .look-card-body {
+      padding: 10px 14px 14px;
+      font-size: 0.9rem;
       text-align: center;
-      padding: 0.7rem 0.5rem 0.9rem;
-      font-size: 0.92rem;
     }
 
-    /* SERVICES */
-    .services-section {
-      background: linear-gradient(to bottom, #f9e8dc, #f6efe7);
+    .look-card-body span {
+      font-weight: 500;
+    }
+
+    /* Services */
+
+    .section-services {
+      background: linear-gradient(180deg, var(--bg-section) 0, var(--bg-section-light) 100%);
+    }
+
+    .services-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
     }
 
     .services-grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 2.5rem 3.5rem;
-      max-width: 780px;
-      margin: 0 auto;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 26px;
     }
 
-    .service-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 1rem;
+    .service-card {
+      background: rgba(255,255,255,0.9);
+      border-radius: var(--radius-md);
+      padding: 22px 20px;
+      box-shadow: 0 16px 35px rgba(0,0,0,0.06);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card::before {
+      content: "";
+      position: absolute;
+      inset: -40px 20% auto -40px;
+      height: 46%;
+      background: radial-gradient(circle at 0 0, rgba(240,184,164,0.26) 0, transparent 58%);
+      opacity: 0.9;
+      pointer-events: none;
     }
 
     .service-icon {
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      border: 1px solid #e3c1a3;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.3rem;
-      background-color: #fdf7f1;
-      flex-shrink: 0;
+      font-size: 1.4rem;
+      margin-bottom: 10px;
+      position: relative;
+      z-index: 1;
     }
 
-    .service-title {
-      font-weight: 700;
-      margin-bottom: 0.25rem;
-      font-size: 1.02rem;
+    .service-card h3 {
+      font-family: "Playfair Display", "Times New Roman", serif;
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+      position: relative;
+      z-index: 1;
     }
 
-    .service-text {
-      font-size: 0.93rem;
+    .service-card p {
+      font-size: 0.9rem;
       color: var(--text-muted);
+      position: relative;
+      z-index: 1;
     }
 
-    /* GALLERY */
-    .gallery-section {
-      background-color: var(--bg-cream-light);
-      padding-bottom: 5rem;
+    /* Gallery */
+
+    .section-gallery {
+      background: var(--bg-main);
+      padding-bottom: 90px;
     }
 
     .gallery-grid {
+      margin-top: 28px;
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 1.5rem;
+      gap: 20px;
     }
 
-    .gallery-grid img {
+    .gallery-item {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: #d9b09b;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .gallery-item img {
       width: 100%;
-      border-radius: 18px;
-      object-fit: cover;
       height: 220px;
-      box-shadow: 0 14px 30px rgba(0,0,0,0.12);
+      object-fit: cover;
     }
 
-    /* BOOKING / CONTACT */
-    .booking-section {
-      background-color: #f3e0d4;
+    /* CTA Footer */
+
+    .section-cta {
+      padding: 56px 20px 72px;
+      background: radial-gradient(circle at 10% 0, #fce3db 0, #f6d1c0 40%, #e7ac9c 100%);
       text-align: center;
-      padding-bottom: 4.5rem;
+      color: #fff;
+      position: relative;
+      overflow: hidden;
     }
 
-    .booking-card {
-      max-width: 720px;
+    .section-cta::before {
+      content: "";
+      position: absolute;
+      inset: -120px;
+      background:
+        radial-gradient(ellipse at 80% 10%, rgba(255,255,255,0.5) 0, transparent 55%),
+        radial-gradient(ellipse at 10% 90%, rgba(255,105,180,0.4) 0, transparent 60%);
+      mix-blend-mode: screen;
+      opacity: 0.8;
+      pointer-events: none;
+    }
+
+    .cta-inner {
+      max-width: 640px;
       margin: 0 auto;
-      background-color: var(--white);
-      border-radius: 18px;
-      padding: 2.5rem 2rem;
-      box-shadow: 0 16px 36px rgba(0,0,0,0.12);
+      position: relative;
+      z-index: 1;
     }
 
-    .booking-title {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.7rem;
-      margin-bottom: 0.4rem;
+    .cta-inner h2 {
+      font-family: "Playfair Display", "Times New Roman", serif;
+      font-size: 2rem;
+      margin-bottom: 10px;
     }
 
-    .booking-text {
-      color: var(--text-muted);
-      font-size: 0.96rem;
-      margin-bottom: 1.8rem;
+    .cta-inner p {
+      margin-bottom: 22px;
+      font-size: 0.98rem;
     }
 
-    .booking-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.1fr);
-      gap: 1.8rem;
-      text-align: left;
-      margin-top: 1.8rem;
-      font-size: 0.94rem;
-      color: var(--text-muted);
-    }
-
-    .booking-grid p span {
-      font-weight: 600;
-      color: var(--text-dark);
-    }
-
-    .booking-note {
-      margin-top: 1.2rem;
-      font-size: 0.86rem;
-      color: var(--text-muted);
-    }
-
-    /* FOOTER */
-    footer {
-      background-color: #2c1e17;
-      color: #e7d5c7;
-      padding: 1.8rem 0;
-      font-size: 0.86rem;
-    }
-
-    .footer-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-    }
-
-    .footer-brand {
-      font-family: 'Playfair Display', serif;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      font-size: 0.9rem;
-    }
-
-    .footer-links {
-      display: flex;
-      gap: 1.5rem;
-    }
-
-    .footer-links a {
+    .footer-note {
+      font-size: 0.78rem;
+      margin-top: 14px;
       opacity: 0.85;
     }
 
-    .footer-links a:hover {
-      opacity: 1;
-    }
+    /* Responsive */
 
-    /* RESPONSIVE */
-    @media (max-width: 900px) {
-      .meet-grid {
-        grid-template-columns: 1fr;
+    @media (max-width: 960px) {
+      .hero-inner {
+        grid-template-columns: minmax(0, 1fr);
+        padding-top: 96px;
+        padding-bottom: 52px;
       }
-
-      .meet-right {
-        text-align: left;
+      .hero-content {
+        text-align: center;
+        order: 2;
       }
-
-      .signature-grid {
-        max-width: none;
+      .hero-button {
+        margin-inline: auto;
       }
-
+      .hero-media {
+        order: 1;
+      }
+      .hero-tag {
+        left: 50%;
+        transform: translateX(-50%);
+      }
+      .about-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .about-profile {
+        flex-direction: column;
+        align-items: flex-start;
+      }
       .services-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .gallery-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
-
-      .booking-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .footer-inner {
-        flex-direction: column;
-        text-align: center;
+      .gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
 
     @media (max-width: 640px) {
-      .hero {
-        min-height: 80vh;
-        background-position: center top;
+      .section {
+        padding: 56px 18px;
       }
-
-      .hero-content {
-        padding-top: 4rem;
+      .hero-inner {
+        padding-inline: 18px;
       }
-
-      .signature-grid {
-        grid-template-columns: 1fr;
+      .services-grid {
+        grid-template-columns: minmax(0, 1fr);
       }
-
       .gallery-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
       }
     }
+
   </style>
 </head>
 <body>
+  <div class="page">
 
-  <!-- HERO -->
-  <header class="hero">
-    <div class="hero-content">
-      <h1 class="hero-title">Redefining Soft Glam</h1>
-      <p class="hero-subtitle">Bridal, Editorial &amp; Everyday Glow</p>
-      <a href="#booking" class="btn-primary">Book Your Glam</a>
-    </div>
-  </header>
-
-  <main>
-
-    <!-- MEET AMIRA -->
-    <section class="meet-section" id="about">
-      <div class="container meet-grid">
-        <div class="meet-left">
-          <div class="meet-photo-wrap">
-            <img src="images/amira-portrait.jpg" alt="Amira - soft glam makeup artist" class="meet-photo">
-            <h2 class="meet-name">Meet Amira</h2>
-            <p class="meet-caption">Bridal, editorial &amp; everyday soft glam specialist based in Las Vegas.</p>
-            <p class="meet-body">
-              Upload your favorite headshot for this space and let clients put a face to the artistry
-              they’ll experience in the chair.
-            </p>
-          </div>
+    <!-- HERO -->
+    <header class="section hero">
+      <div class="hero-inner">
+        <div class="hero-content">
+          <div class="hero-kicker">Alime Beauty Studio</div>
+          <h1 class="hero-title">Redefining Soft Glam</h1>
+          <p class="hero-subtitle">Bridal, editorial &amp; everyday glow artistry for the modern muse.</p>
+          <button class="hero-button">Book Your Glam</button>
         </div>
 
-        <div class="meet-right">
-          <h2 class="meet-right-heading">Meet <span class="highlight-name">Amira</span></h2>
-          <p class="meet-description">
-            Amira blends skin-focused techniques with timeless glam to create looks that photograph
-            beautifully and feel effortless in person. From intimate elopements to full production
-            photoshoots, every service is tailored to enhance your natural features and unique style.
-          </p>
+        <div class="hero-media">
+          <div class="hero-portrait">
+            <!-- Replace with real hero image -->
+            <img src="hero-model.jpg" alt="Soft glam makeup look" />
+            <div class="hero-tag">
+              <span>★</span>
+              <div>
+                <strong>Signature Soft Glam</strong><br/>
+                Bridal &amp; Editorial Ready
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
 
-          <h3 class="signature-title">Signature Looks</h3>
-          <div class="signature-grid">
-            <article class="signature-card">
-              <img src="images/look-soft-glam.jpg" alt="Soft glam makeup look">
-              <p>Soft Glam</p>
-            </article>
-            <article class="signature-card">
-              <img src="images/look-radiant-bride.jpg" alt="Radiant bridal makeup look">
-              <p>Radiant Bride</p>
-            </article>
-            <article class="signature-card">
-              <img src="images/look-smoky-elegance.jpg" alt="Smoky elegance makeup look">
-              <p>Smoky Elegance</p>
-            </article>
+    <!-- MEET AMIRA & SIGNATURE LOOKS -->
+    <section class="section section-about" id="about">
+      <div class="container">
+        <div class="section-kicker">About the Artist</div>
+        <h2 class="section-title">Meet <span class="accent-word">Amira</span></h2>
+
+        <div class="about-grid">
+          <!-- Left: Profile -->
+          <div class="about-profile">
+            <div class="about-avatar">
+              <!-- Replace with Amira headshot -->
+              <img src="amira-headshot.jpg" alt="Amira, makeup artist" />
+            </div>
+            <div class="about-text">
+              <div class="script-heading">Meet Amira</div>
+              <p>
+                Amira is a soft glam specialist blending editorial elegance with lived-in radiance.
+                From brides to brand campaigns, she crafts camera-ready looks that feel effortless,
+                elevated and uniquely you.
+              </p>
+            </div>
+          </div>
+
+          <!-- Right: Signature Looks -->
+          <div class="signature-looks">
+            <h3 class="section-title" style="font-size:1.4rem;">Signature <span class="accent-word">Looks</span></h3>
+            <div class="look-grid">
+              <article class="look-card">
+                <!-- Replace each image with real examples -->
+                <img src="soft-glam.jpg" alt="Soft Glam Look" />
+                <div class="look-card-body">
+                  <span>Soft Glam</span><br/>
+                  Diffused warmth, clean liner &amp; luminous skin.
+                </div>
+              </article>
+
+              <article class="look-card">
+                <img src="radiant-bride.jpg" alt="Radiant Bride Look" />
+                <div class="look-card-body">
+                  <span>Radiant Bride</span><br/>
+                  Long-wear bridal glow that photographs flawlessly.
+                </div>
+              </article>
+
+              <article class="look-card">
+                <img src="smoky-elegance.jpg" alt="Smoky Elegance Look" />
+                <div class="look-card-body">
+                  <span>Smoky Elegance</span><br/>
+                  Softly sculpted eyes with a romantic finish.
+                </div>
+              </article>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- SERVICES -->
-    <section class="services-section" id="services">
+    <section class="section section-services" id="services">
       <div class="container">
-        <h2 class="section-heading">Our Services</h2>
-        <p class="section-subtitle">
-          Curated offerings designed for brides, events, and every day glam moments.
-        </p>
-
-        <div class="services-grid">
-          <div class="service-item">
-            <div class="service-icon">💍</div>
-            <div>
-              <h3 class="service-title">Bridal Makeup</h3>
-              <p class="service-text">
-                Long-wear, photo-ready bridal glam with custom lashes and a detailed preview of your wedding day look.
-              </p>
-            </div>
+        <div class="services-inner">
+          <div>
+            <div class="section-kicker">Offerings</div>
+            <h2 class="section-title">Our <span class="accent-word">Services</span></h2>
           </div>
 
-          <div class="service-item">
-            <div class="service-icon">🎉</div>
-            <div>
-              <h3 class="service-title">Event Glam</h3>
-              <p class="service-text">
-                Soft or full glam tailored for celebrations, red carpets, birthdays, and special nights out.
-              </p>
-            </div>
-          </div>
+          <div class="services-grid">
+            <article class="service-card">
+              <div class="service-icon">💍</div>
+              <h3>Bridal Makeup</h3>
+              <p>Timeless, photo-ready glam tailored to your wedding day vision, from ceremony to reception.</p>
+            </article>
 
-          <div class="service-item">
-            <div class="service-icon">📸</div>
-            <div>
-              <h3 class="service-title">Photoshoots</h3>
-              <p class="service-text">
-                Camera-ready looks with attention to lighting, angles, and close-up details for brand or editorial shoots.
-              </p>
-            </div>
-          </div>
+            <article class="service-card">
+              <div class="service-icon">✨</div>
+              <h3>Event Glam</h3>
+              <p>Red-carpet inspired looks for parties, galas and nights out where you want to feel unforgettable.</p>
+            </article>
 
-          <div class="service-item">
-            <div class="service-icon">🎨</div>
-            <div>
-              <h3 class="service-title">Makeup Lessons</h3>
-              <p class="service-text">
-                One-on-one or small-group lessons to master your everyday glam routine and product pairing for your skin.
-              </p>
-            </div>
+            <article class="service-card">
+              <div class="service-icon">📸</div>
+              <h3>Photoshoots</h3>
+              <p>Camera-aware glam created for brand campaigns, headshots, content days and studio sessions.</p>
+            </article>
+
+            <article class="service-card">
+              <div class="service-icon">🎨</div>
+              <h3>Makeup Lessons</h3>
+              <p>1:1 or small group lessons focused on routines, techniques and product selections that suit you.</p>
+            </article>
           </div>
         </div>
       </div>
     </section>
 
     <!-- GLAM GALLERY -->
-    <section class="gallery-section" id="gallery">
+    <section class="section section-gallery" id="gallery">
       <div class="container">
-        <h2 class="section-heading">Glam Gallery</h2>
-        <p class="section-subtitle">
-          A peek into the soft glam, bridal and editorial looks Amira creates for clients.
-        </p>
+        <div class="section-kicker">Portfolio</div>
+        <h2 class="section-title">Glam <span class="accent-word">Gallery</span></h2>
 
         <div class="gallery-grid">
-          <img src="images/gallery-brow-closeup.jpg" alt="Soft groomed brows close up">
-          <img src="images/gallery-soft-bronze.jpg" alt="Soft bronze glam close up">
-          <img src="images/gallery-bridal-glow.jpg" alt="Glowing bridal makeup look">
-        </div>
-      </div>
-    </section>
-
-    <!-- BOOKING / CONTACT -->
-    <section class="booking-section" id="booking">
-      <div class="container">
-        <div class="booking-card">
-          <h2 class="booking-title">Ready to Book Your Glam?</h2>
-          <p class="booking-text">
-            Reserve your soft glam, bridal trial, or event glam session in just a few clicks. Choose your
-            service, date, and time — Amira will take care of the rest.
-          </p>
-
-          <a href="YOUR-CALENDLY-OR-BOOKING-LINK" class="btn-primary" target="_blank" rel="noopener">
-            View Availability
-          </a>
-
-          <div class="booking-grid">
-            <p><span>Location:</span><br>In-person appointments in Las Vegas and surrounding areas.</p>
-            <p><span>Questions?</span><br>Email <a href="mailto:hello@amiraglamstudio.com">hello@amiraglamstudio.com</a> for custom bookings, bridal parties, or on-site travel.</p>
+          <!-- Replace placeholders with real work images -->
+          <div class="gallery-item">
+            <img src="gallery-brows.jpg" alt="Flawless brows" />
           </div>
-
-          <p class="booking-note">
-            Once you’re ready, you can replace the button link above with your Calendly or booking platform URL.
-          </p>
+          <div class="gallery-item">
+            <img src="gallery-soft-glow.jpg" alt="Soft glow makeup" />
+          </div>
+          <div class="gallery-item">
+            <img src="gallery-bride.jpg" alt="Bridal glam" />
+          </div>
+          <div class="gallery-item">
+            <img src="gallery-liner.jpg" alt="Clean liner look" />
+          </div>
+          <div class="gallery-item">
+            <img src="gallery-smoky.jpg" alt="Smoky glam" />
+          </div>
+          <div class="gallery-item">
+            <img src="gallery-detail.jpg" alt="Eye makeup detail" />
+          </div>
         </div>
       </div>
     </section>
 
-  </main>
-
-  <footer>
-    <div class="container footer-inner">
-      <div class="footer-brand">Amira Glam Studio</div>
-      <div class="footer-links">
-        <span>&copy; <span id="year"></span> All rights reserved.</span>
-        <a href="#about">About</a>
-        <a href="#services">Services</a>
-        <a href="#booking">Book Now</a>
+    <!-- CTA / FOOTER -->
+    <footer class="section-cta" id="book">
+      <div class="cta-inner">
+        <div class="section-kicker" style="color:rgba(255,255,255,0.9);">Ready When You Are</div>
+        <h2>Book Your Soft Glam Moment</h2>
+        <p>
+          Reserve your appointment for bridal, editorial or everyday glam.  
+          Submit your preferred date, time and occasion and Amira will confirm your booking.
+        </p>
+        <button class="hero-button">Inquire About Availability</button>
+        <div class="footer-note">
+          Based in &mdash; Your City, State • Travel &amp; on-location services available upon request.
+        </div>
       </div>
-    </div>
-  </footer>
+    </footer>
 
-  <script>
-    // Simple script to keep the year current; optional
-    document.getElementById('year').textContent = new Date().getFullYear();
-  </script>
+  </div>
 </body>
 </html>
